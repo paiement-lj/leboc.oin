@@ -1,0 +1,604 @@
+<style>
+  .lbc-wrapper * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  .lbc-wrapper {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f4f5f7;
+    color: #1a1a1a;
+    line-height: 1.45;
+    min-width: 320px;
+    padding-bottom: 24px;
+  }
+
+  .lbc-topbar {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 14px 24px;
+  }
+
+  .lbc-topbar-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+
+  .lbc-brand {
+    font-size: 28px;
+    font-weight: 800;
+    color: #ec5a13;
+    letter-spacing: -0.5px;
+    text-decoration: none;
+  }
+
+  .lbc-search-form {
+    flex: 1;
+    max-width: 360px;
+    display: flex;
+  }
+
+  .lbc-search-box {
+    width: 100%;
+    background: #f3f4f6;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 14px;
+    color: #111827;
+    outline: none;
+  }
+
+  .lbc-search-box:focus {
+    border-color: #ec5a13;
+    background: #ffffff;
+  }
+
+  .lbc-nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 12px;
+    color: #374151;
+  }
+
+  .lbc-nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    text-decoration: none;
+    color: #374151;
+  }
+
+  .lbc-nav-item:hover {
+    color: #ec5a13;
+  }
+
+  .lbc-subnav {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e5e7eb;
+    padding: 0 24px;
+  }
+
+  .lbc-subnav-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    font-size: 13px;
+    color: #374151;
+  }
+
+  .lbc-subnav-inner::-webkit-scrollbar {
+    display: none;
+  }
+
+  .lbc-cat-link {
+    display: inline-block;
+    padding: 12px 2px;
+    color: #374151;
+    text-decoration: none;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .lbc-cat-link:hover {
+    color: #ec5a13;
+    font-weight: 600;
+  }
+
+  .lbc-cat-dot {
+    color: #9ca3af;
+    user-select: none;
+  }
+
+  .lbc-container {
+    max-width: 1140px;
+    margin: 20px auto 40px;
+    padding: 0 24px;
+  }
+
+  .lbc-breadcrumb {
+    font-size: 12px;
+    color: #6b7280;
+    margin-bottom: 18px;
+  }
+
+  .lbc-breadcrumb a {
+    color: #6b7280;
+    text-decoration: none;
+  }
+
+  .lbc-breadcrumb a:hover {
+    color: #ec5a13;
+    text-decoration: underline;
+  }
+
+  .lbc-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 24px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 6px;
+  }
+
+  .lbc-subtitle {
+    font-size: 14px;
+    color: #4b5563;
+    margin-bottom: 22px;
+  }
+
+  .lbc-grid {
+    display: grid;
+    grid-template-columns: 1.65fr 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  .lbc-card {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 24px;
+  }
+
+  .lbc-section-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 14px;
+  }
+
+  .lbc-summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f1f3;
+    font-size: 14px;
+  }
+
+  .lbc-summary-row:last-child {
+    border-bottom: none;
+  }
+
+  .lbc-summary-label {
+    color: #6b7280;
+  }
+
+  .lbc-summary-value {
+    font-weight: 700;
+    color: #111827;
+    text-align: right;
+  }
+
+  .lbc-divider {
+    height: 1px;
+    background-color: #e5e7eb;
+    margin: 20px 0;
+  }
+
+  .lbc-delivery-info {
+    font-size: 14px;
+    color: #1f2937;
+    margin-bottom: 18px;
+  }
+
+  .lbc-delivery-info p {
+    margin-bottom: 4px;
+  }
+
+  .lbc-alert-badge-red {
+    display: inline-block;
+    background-color: #dc2626;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 7px 14px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+
+  .lbc-info-text {
+    font-size: 14px;
+    color: #1f2937;
+    margin-bottom: 16px;
+  }
+
+  details.lbc-details {
+    margin-bottom: 18px;
+  }
+
+  summary.lbc-btn-coordonnees {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    background-color: #ec5a13;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 13px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-bottom: 16px;
+  }
+
+  summary.lbc-btn-coordonnees::-webkit-details-marker {
+    display: none;
+  }
+
+  summary.lbc-btn-coordonnees:hover {
+    background-color: #d44c0a;
+  }
+
+  .lbc-bank-box {
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    padding: 14px 16px;
+    background-color: #fafafa;
+    margin-bottom: 18px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 14px;
+    color: #111827;
+  }
+
+  .lbc-bank-box p {
+    margin-bottom: 4px;
+  }
+
+  .lbc-bank-box p:last-child {
+    margin-bottom: 0;
+  }
+
+  .lbc-proof-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 18px;
+    background-color: #ffffff;
+    margin-top: 14px;
+  }
+
+  .lbc-proof-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 12px;
+  }
+
+  .lbc-form-group {
+    margin-bottom: 14px;
+  }
+
+  .lbc-form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #374151;
+    margin-bottom: 5px;
+  }
+
+  .lbc-form-control {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #111827;
+    background-color: #ffffff;
+    outline: none;
+  }
+
+  .lbc-form-control:focus {
+    border-color: #ec5a13;
+  }
+
+  .lbc-file-box {
+    border: 1.5px dashed #cbd5e1;
+    border-radius: 8px;
+    padding: 14px;
+    background-color: #f9fafb;
+    font-size: 13px;
+    color: #4b5563;
+  }
+
+  .lbc-file-box input[type="file"] {
+    margin-top: 8px;
+    width: 100%;
+    font-size: 13px;
+  }
+
+  .lbc-btn-submit {
+    width: 100%;
+    background-color: #111827;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  .lbc-btn-submit:hover {
+    background-color: #273244;
+  }
+
+  .lbc-sidebar-title {
+    font-size: 16px;
+    font-weight: 700;
+    color: #111827;
+    margin-bottom: 4px;
+  }
+
+  .lbc-sidebar-subtitle {
+    font-size: 13px;
+    color: #6b7280;
+    margin-bottom: 18px;
+  }
+
+  .lbc-sidebar-block {
+    padding-top: 16px;
+    border-top: 1px solid #f0f1f3;
+    margin-top: 16px;
+    font-size: 13px;
+    color: #374151;
+  }
+
+  .lbc-sidebar-link {
+    color: #2563eb;
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .lbc-sidebar-link:hover {
+    text-decoration: underline;
+  }
+
+  .lbc-footer {
+    text-align: center;
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 28px;
+    padding-bottom: 20px;
+  }
+
+  @media (max-width: 860px) {
+    .lbc-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .lbc-subnav-inner {
+      justify-content: flex-start;
+      gap: 10px;
+    }
+  }
+</style>
+
+<div class="lbc-wrapper">
+  <header class="lbc-topbar">
+    <div class="lbc-topbar-inner">
+      <a href="https://www.leboncoin.fr/" target="_blank" rel="noopener noreferrer" class="lbc-brand">leboncoin</a>
+
+      <form
+        class="lbc-search-form"
+        action="https://www.leboncoin.fr/recherche"
+        method="get"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <input
+          type="text"
+          name="text"
+          class="lbc-search-box"
+          placeholder="Rechercher sur leboncoin"
+          aria-label="Rechercher sur leboncoin"
+        />
+      </form>
+
+      <nav class="lbc-nav-actions" aria-label="Actions du compte">
+        <a href="https://www.leboncoin.fr/mes-recherches" target="_blank" rel="noopener noreferrer" class="lbc-nav-item">
+          <span>🔍</span>
+          <span>Mes recherches</span>
+        </a>
+        <a href="https://www.leboncoin.fr/favoris" target="_blank" rel="noopener noreferrer" class="lbc-nav-item">
+          <span>♡</span>
+          <span>Favoris</span>
+        </a>
+        <a href="https://www.leboncoin.fr/messages" target="_blank" rel="noopener noreferrer" class="lbc-nav-item">
+          <span>✉</span>
+          <span>Messages</span>
+        </a>
+        <a href="https://auth.leboncoin.fr/login/" target="_blank" rel="noopener noreferrer" class="lbc-nav-item" title="Se connecter / Mon compte">
+          <span>👤</span>
+          <span>Se connecter</span>
+        </a>
+        <a href="https://assistance.leboncoin.info/" target="_blank" rel="noopener noreferrer" class="lbc-nav-item" title="Aide">
+          <span>?</span>
+          <span>Aide</span>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <nav class="lbc-subnav" aria-label="Catégories Leboncoin">
+    <div class="lbc-subnav-inner">
+      <a href="https://www.leboncoin.fr/c/ventes_immobilieres" target="_blank" rel="noopener noreferrer" class="lbc-cat-link">Immobilier</a>
+      <span class="lbc-cat-dot">·</span>
+      <a href="https://www.leboncoin.fr/c/voitures" target="_blank" rel="noopener noreferrer" class="lbc-cat-link">Véhicules</a>
+      <span class="lbc-cat-dot">·</span>
+      <a href="https://www.leboncoin.fr/c/locations_saisonnieres" target="_blank" rel="noopener noreferrer" class="lbc-cat-link">Vacances</a>
+      <span class="lbc-cat-dot">·</span>
+      <a href="https://www.leboncoin.fr/c/offres_d_emploi" target="_blank" rel="noopener noreferrer" class="lbc-cat-link">Emploi</a>
+      <span class="lbc-cat-dot">·</span>
+      <a href="https://www.leboncoin.fr/c/vetements" target="_blank" rel="noopener noreferrer" class="lbc-cat-link">Mode</a>
+      <span class="lbc-cat-dot">·</span>
+      <a href="https://www.leboncoin.fr/c/ameublement" target="_blank" rel="noopener noreferrer" class="lbc-cat-link">Maison</a>
+      <span class="lbc-cat-dot">·</span>
+      <a href="https://www.leboncoin.fr/c/loisirs" target="_blank" rel="noopener noreferrer" class="lbc-cat-link">Loisirs</a>
+      <span class="lbc-cat-dot">·</span>
+      <a href="https://www.leboncoin.fr/c/electronique" target="_blank" rel="noopener noreferrer" class="lbc-cat-link">Multimédia</a>
+      <span class="lbc-cat-dot">·</span>
+      <a href="https://www.leboncoin.fr/c/services" target="_blank" rel="noopener noreferrer" class="lbc-cat-link">Services</a>
+    </div>
+  </nav>
+
+  <main class="lbc-container">
+    <div class="lbc-breadcrumb">
+      <a href="https://www.leboncoin.fr/" target="_blank" rel="noopener noreferrer">Accueil</a>
+      &gt;
+      <a href="https://www.leboncoin.fr/mes-achats" target="_blank" rel="noopener noreferrer">Mes achats</a>
+      &gt; Vérification de commande
+    </div>
+
+    <h1 class="lbc-title">
+      <span>✓</span>
+      <span>Vérification de votre commande</span>
+    </h1>
+    <p class="lbc-subtitle">
+      Veuillez confirmer que vous êtes bien à l'origine de ce paiement et valider l'exactitude de vos renseignements.
+    </p>
+
+    <div class="lbc-grid">
+      <section class="lbc-card">
+        <h2 class="lbc-section-title">Récapitulatif de commande</h2>
+        <div class="lbc-summary-row">
+          <span class="lbc-summary-label">Article</span>
+          <span class="lbc-summary-value">Article acheté</span>
+        </div>
+        <div class="lbc-summary-row">
+          <span class="lbc-summary-label">Montant</span>
+          <span class="lbc-summary-value">À vérifier sur Leboncoin</span>
+        </div>
+
+        <div class="lbc-divider"></div>
+
+        <h2 class="lbc-section-title">Informations de livraison</h2>
+        <div class="lbc-delivery-info">
+          <p>Nom : [Nom de l'acheteur]</p>
+          <p>Adresse : [Adresse de livraison]</p>
+          <p>Tél : [Numéro de téléphone]</p>
+        </div>
+
+        <div class="lbc-alert-badge-red">Pour valider la transaction antérieure</div>
+
+        <p class="lbc-info-text">
+          En raison d'un incident technique de paiement, la transaction initiale n'a pas été validée. Pour finaliser l'opération simplement et en toute clarté, cliquez ci-dessous pour accéder aux informations nécessaires au règlement :
+        </p>
+
+        <details class="lbc-details">
+          <summary class="lbc-btn-coordonnees">
+            <span>🏛</span>
+            <span>Afficher / masquer les coordonnées bancaires et la fiche</span>
+          </summary>
+
+          <div class="lbc-bank-box">
+            <span>🏛</span>
+            <div>
+              <p><strong>Titulaire :</strong> [Titulaire]</p>
+              <p><strong>IBAN :</strong> [IBAN]</p>
+              <p><strong>BIC :</strong> [BIC]</p>
+              <p><strong>Montant :</strong> [Montant] €</p>
+            </div>
+          </div>
+
+          <p class="lbc-info-text">
+            Pensez bien à indiquer [Référence] dans le libellé du virement afin que je puisse l'associer immédiatement à votre dossier et vous confirmer sa bonne réception. En cas de doute, contactez-nous par email support @ dr.com avant d'effectuer l'envoi.
+          </p>
+
+          <form class="lbc-proof-card" method="POST" enctype="multipart/form-data">
+            <h3 class="lbc-proof-title">Confirmation et preuve de règlement</h3>
+
+            <div class="lbc-form-group">
+              <label for="clientEmail">Email</label>
+              <input type="email" id="clientEmail" name="email" class="lbc-form-control" placeholder="exemple@email.com" required />
+            </div>
+
+            <div class="lbc-form-group">
+              <label for="clientPhone">Numéro</label>
+              <input type="tel" id="clientPhone" name="numero" class="lbc-form-control" placeholder="06 12 34 56 78" required />
+            </div>
+
+            <div class="lbc-form-group">
+              <label for="paymentProof">Preuve de règlement (capture d'écran, image ou PDF)</label>
+              <div class="lbc-file-box">
+                <span>Choisissez votre capture d'écran, photo ou fichier PDF</span>
+                <input
+                  type="file"
+                  id="paymentProof"
+                  name="preuve_de_reglement"
+                  accept="image/*,application/pdf,.png,.jpg,.jpeg,.webp,.pdf"
+                  required
+                />
+              </div>
+            </div>
+
+            <button type="submit" class="lbc-btn-submit">Envoyer</button>
+          </form>
+        </details>
+      </section>
+
+      <aside class="lbc-card">
+        <h2 class="lbc-sidebar-title">Besoin d'aide ?</h2>
+        <p class="lbc-sidebar-subtitle">Assistance Leboncoin</p>
+
+        <div class="lbc-sidebar-block">
+          <p><strong>✓ Paiement 100% sécurisé</strong></p>
+          <p style="margin-top: 6px;">
+            Veuillez confirmer que vous êtes bien à l'origine de ce paiement et valider l'exactitude de vos renseignements.
+          </p>
+        </div>
+
+        <div class="lbc-sidebar-block">
+          <p><strong>Une question ?</strong></p>
+          <p style="margin-top: 4px;">
+            <a href="https://assistance.leboncoin.info/" target="_blank" rel="noopener noreferrer" class="lbc-sidebar-link">Consultez notre Centre d'aide</a>
+          </p>
+          <p style="margin-top: 12px;">✓ Transaction 100% sécurisé</p>
+        </div>
+      </aside>
+    </div>
+
+    <footer class="lbc-footer">
+      🔒 Paiement sécurisé par Leboncoin · Données protégées
+    </footer>
+  </main>
+</div>
